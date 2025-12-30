@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Orbity Loop</title>
+<style>
+body{margin:0;background:#000;color:#0ff;font-family:Arial;display:flex;flex-direction:column;align-items:center;justify-content:center;height:100vh}
+canvas{border:2px solid #0ff;border-radius:50%}
+#score{font-size:2rem}
+</style>
+</head>
+<body>
+<canvas id="c" width="400" height="400"></canvas>
+<div id="score">0</div>
+<script>
+let best=+(localStorage.getItem("b")||0),s=0,a=1,t=0,r=180,w=.02;
+const c=document.getElementById("c"),x=c.getContext("2d");
+function loop(){
+  if(!a)return;
+  t++;x.fillStyle="#000";x.fillRect(0,0,400,400);
+  x.strokeStyle="#0ff4";x.beginPath();x.arc(200,200,r,0,Math.PI*2);x.stroke();
+  const A=w*t,X=200+r*Math.cos(A),Y=200+r*Math.sin(A);
+  x.fillStyle="#0ff";x.beginPath();x.arc(X,Y,8,0,Math.PI*2);x.fill();
+  if(Math.random()<.006){a=0;if(s>best){best=s;localStorage.setItem("b",best)}}
+  requestAnimationFrame(loop);
+}
+c.addEventListener("click",()=>{if(a){s++;w+=.004;document.getElementById("score").textContent=s}});
+loop();
+</script>
+</body>
+</html>
